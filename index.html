@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cedar — Global Lifestyle & Influencer Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #faf9f7;
+      --off-white: #f4f1ed;
+      --stone: #e8e2d9;
+      --stone-mid: #d4ccc0;
+      --ink: #1c1a17;
+      --ink-mid: #3a3530;
+      --muted: #9a9188;
+      --accent: #b8936a;
+      --accent-light: #d4b08a;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', Helvetica, sans-serif;
+      --hero-title-size: clamp(48px, 6vw, 88px);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 60px;
+      transition: padding 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    nav.scrolled {
+      padding: 16px 60px;
+      background: rgba(250,249,247,0.94);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(28,26,23,0.08);
+    }
+
+    /* On hero (light bg photos) nav starts white */
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.4s;
+    }
+
+    nav.scrolled .nav-logo { color: var(--ink); }
+
+    .nav-links {
+      display: flex;
+      gap: 44px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(250,249,247,0.8);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav.scrolled .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--white) !important; }
+    nav.scrolled .nav-links a:hover { color: var(--ink) !important; }
+
+    .nav-cta {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      border: 1px solid rgba(250,249,247,0.5);
+      padding: 10px 24px;
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+    }
+
+    .nav-cta:hover { background: rgba(250,249,247,0.15); border-color: var(--white); }
+    nav.scrolled .nav-cta { color: var(--ink); border-color: rgba(28,26,23,0.25); }
+    nav.scrolled .nav-cta:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--stone);
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+
+    .hero-slide.active { opacity: 1; }
+
+    .hero-slide:nth-child(1) { background-image: url('images/pilates.jpg'); }
+    .hero-slide:nth-child(2) { background-image: url('images/cafe.jpg'); }
+    .hero-slide:nth-child(3) { background-image: url('images/restaurant.jpg'); background-position: center 60%; }
+    .hero-slide:nth-child(4) { background-image: url('images/boutique.jpg'); }
+
+    /* Stronger gradient for legibility over bright photos */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(28,26,23,0.35) 0%,
+        rgba(28,26,23,0.2) 30%,
+        rgba(28,26,23,0.4) 65%,
+        rgba(28,26,23,0.65) 100%
+      );
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 40px 100px;
+      gap: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: var(--hero-title-size, clamp(44px, 5.5vw, 80px));
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 32px;
+      padding-bottom: 8px;
+      text-shadow: 0 2px 24px rgba(28,26,23,0.35);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: rgba(250,249,247,0.85);
+      margin-bottom: 20px;
+      text-shadow: 0 1px 8px rgba(28,26,23,0.4);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .hero-sub {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: rgba(250,249,247,0.7);
+      max-width: 420px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+      margin-top: 12px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn-light {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--white);
+      border: none;
+      padding: 15px 40px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-light:hover { background: var(--off-white); }
+
+    .btn-ghost-light {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: transparent;
+      border: 1px solid rgba(250,249,247,0.45);
+      padding: 15px 40px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .btn-ghost-light:hover {
+      border-color: var(--white);
+      background: rgba(250,249,247,0.08);
+    }
+
+    /* Slide dots */
+    .hero-dots {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+    }
+
+    .hero-dot {
+      width: 28px;
+      height: 1px;
+      background: rgba(250,249,247,0.35);
+      cursor: pointer;
+      transition: background 0.3s, width 0.4s ease;
+    }
+
+    .hero-dot.active {
+      background: var(--white);
+      width: 52px;
+    }
+
+    /* Slide label bottom right */
+    .hero-label {
+      position: absolute;
+      bottom: 50px;
+      right: 60px;
+      font-family: var(--font-body);
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(250,249,247,0.4);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .hero-label.visible { opacity: 1; }
+
+    /* ─── MARQUEE ─────────────────────────────────────── */
+    .marquee-bar {
+      background: var(--ink);
+      padding: 13px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 24s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(250,249,247,0.65);
+      padding: 0 36px;
+    }
+
+    .marquee-dot {
+      color: rgba(250,249,247,0.2);
+      font-size: 8px;
+      line-height: 1.8;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ─── SHARED SECTION STYLES ───────────────────────── */
+    .section-eyebrow {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 4.5vw, 68px);
+      font-weight: 300;
+      line-height: 1.06;
+      color: var(--ink);
+    }
+
+    .section-title em { font-style: italic; }
+
+    /* ─── SERVICES ────────────────────────────────────── */
+    .services {
+      background: var(--white);
+      padding: 120px 60px;
+    }
+
+    .services-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 72px;
+    }
+
+    .services-intro {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--muted);
+      max-width: 380px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--stone);
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 48px 40px;
+      position: relative;
+      cursor: default;
+      transition: background 0.35s;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      left: 40px;
+      bottom: 0;
+      width: calc(100% - 80px);
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+    }
+
+    .service-card:hover { background: var(--off-white); }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-num {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .service-name {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .service-desc {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .service-card-cta {
+      grid-column: 1 / -1;
+      background: var(--off-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 40px;
+    }
+
+    /* ─── ABOUT / WHO WE SERVE ────────────────────────── */
+    .about {
+      background: var(--off-white);
+      padding: 120px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .about-body {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-top: 28px;
+      max-width: 440px;
+    }
+
+    .client-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .client-card {
+      background: var(--white);
+      padding: 40px 32px;
+      transition: background 0.3s;
+    }
+
+    .client-card:hover { background: var(--stone); }
+
+    .client-icon-wrap {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .client-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .client-sub {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* ─── STATS ───────────────────────────────────────── */
+    .stats {
+      background: var(--white);
+      padding: 100px 60px;
+      text-align: center;
+    }
+
+    .stats-row {
+      display: flex;
+      margin-top: 72px;
+      border-top: 1px solid var(--stone);
+      border-bottom: 1px solid var(--stone);
+    }
+
+    .stat-item {
+      flex: 1;
+      padding: 56px 32px;
+      border-right: 1px solid var(--stone);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 6vw, 84px);
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* ─── WORK / CASE STUDIES ─────────────────────────── */
+    .work { background: var(--off-white); padding: 120px 60px 70px; }
+    .work-head { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; }
+    .work-intro { font-size: 15px; line-height: 1.85; color: var(--muted); max-width: 400px; }
+
+    .case-page { min-height: 100vh; padding: 90px 60px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 72px; align-items: center; background: var(--white); }
+    .case-page:nth-of-type(even) { background: var(--off-white); }
+    .case-page.flip .case-text { order: 2; }
+    .case-page.flip { grid-template-columns: 1.15fr 1fr; }
+    .case-page.flip .case-visual { order: 1; }
+    .case-count { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 28px; }
+    .case-count span { color: var(--muted); }
+    .case-cat { display: inline-block; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mid); background: var(--off-white); border: 1px solid var(--stone); border-radius: 100px; padding: 7px 16px; margin-bottom: 24px; }
+    .case-page:nth-of-type(even) .case-cat { background: var(--white); }
+    .case-name { font-family: var(--font-display); font-size: clamp(44px, 5vw, 78px); font-weight: 300; line-height: 1.05; color: var(--ink); margin-bottom: 28px; }
+    .case-desc { font-size: 15px; line-height: 1.9; color: var(--muted); max-width: 460px; margin-bottom: 32px; }
+    .case-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .case-tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mid); border: 1px solid var(--stone-mid); border-radius: 100px; padding: 8px 16px; }
+
+    .case-visual { height: min(74vh, 680px); min-height: 440px; }
+    .case-visual.mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; }
+    .mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 22px; min-height: 0; min-width: 0; }
+    .mosaic img:first-child { grid-row: 1 / span 2; border-radius: 32px 22px 22px 32px; }
+    .mosaic img:nth-child(2) { border-radius: 22px 32px 22px 22px; }
+    .mosaic img:nth-child(3) { border-radius: 22px 22px 32px 22px; }
+
+    /* Wide case: text on top, row of portrait images below */
+    .case-page.case-wide { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+    .case-wide .case-text { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; }
+    .case-wide .case-name, .case-wide .case-tags { margin-bottom: 0; }
+    .gallery { --gap: 24px; --per-view: 3; min-width: 0; }
+    .gallery-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .gallery-count { font-size: 13px; font-weight: 400; letter-spacing: 0.14em; color: var(--ink-mid); }
+    .gallery-btns { display: flex; gap: 10px; }
+    .gallery-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--stone-mid); background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+    .gallery-btn:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+    .gallery-track { display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .gallery-track img { flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view)); min-width: 0; aspect-ratio: 9 / 16; object-fit: cover; display: block; scroll-snap-align: start; }
+
+    .work-cta { background: var(--white); padding: 60px 60px 120px; }
+    .work-banner { background: #ecdcc7; border-radius: 28px; padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .work-banner-title { font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 34px); font-weight: 400; color: var(--ink); line-height: 1.2; }
+    .work-banner-sub { font-size: 13px; color: var(--ink-mid); margin-top: 6px; }
+    .btn-pill { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white); background: var(--ink); border-radius: 100px; padding: 16px 34px; text-decoration: none; white-space: nowrap; transition: background 0.3s; }
+    .btn-pill:hover { background: var(--ink-mid); }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 1000px) {
+      nav, nav.scrolled { padding-left: 24px; padding-right: 24px; }
+      .nav-links { display: none; }
+      .services, .about, .stats, .cta-section { padding-left: 24px; padding-right: 24px; }
+      .services, .about { padding-top: 80px; padding-bottom: 80px; }
+      .services-top, .about { grid-template-columns: 1fr; gap: 28px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .stats-row { flex-wrap: wrap; }
+      .stat-item { flex: 1 1 50%; border-bottom: 1px solid var(--stone); }
+      footer .footer-top { flex-direction: column; gap: 40px; }
+      .work { padding: 80px 24px 40px; }
+      .work-head { grid-template-columns: 1fr; gap: 28px; }
+      .case-page, .case-page.flip { min-height: 0; padding: 56px 24px; grid-template-columns: 1fr; gap: 36px; }
+      .case-page .case-visual, .case-page.flip .case-visual { order: 1; height: 420px; min-height: 0; }
+      .case-page .case-text, .case-page.flip .case-text { order: 2; }
+      .case-page.case-wide { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .case-wide .case-text { grid-template-columns: 1fr; gap: 28px; }
+      .case-page.case-wide .case-text { order: 0; }
+      .gallery { --gap: 16px; --per-view: 2; }
+      .work-cta { padding: 40px 24px 80px; }
+    }
+    @media (max-width: 640px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .client-grid { grid-template-columns: 1fr; }
+      .case-page .case-visual, .case-page.flip .case-visual { height: 340px; }
+      .gallery { --gap: 12px; --per-view: 1; }
+      .work-banner { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+      .hero-btns { flex-direction: column; }
+    }
+    /* ─── CTA ─────────────────────────────────────────── */
+    .cta-section {
+      background: var(--ink);
+      padding: 140px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: 'CEDAR';
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: 26vw;
+      font-weight: 300;
+      color: rgba(250,249,247,0.03);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: 0.2em;
+    }
+
+    .cta-section .section-eyebrow { color: var(--accent-light); }
+    .cta-section .section-title { color: var(--white); }
+
+    .cta-body {
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(250,249,247,0.5);
+      max-width: 440px;
+      margin: 24px auto 52px;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      position: relative;
+    }
+
+    .btn-accent {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--accent-light);
+      border: none;
+      padding: 15px 44px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-accent:hover { background: var(--accent); color: var(--white); }
+
+    .btn-ghost-dark {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(250,249,247,0.6);
+      background: transparent;
+      border: 1px solid rgba(250,249,247,0.2);
+      padding: 15px 44px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .btn-ghost-dark:hover { border-color: rgba(250,249,247,0.5); color: var(--white); }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: #151310;
+      padding: 64px 60px 36px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(250,249,247,0.07);
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--off-white);
+    }
+
+    .footer-tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--accent);
+      margin-top: 5px;
+    }
+
+    .footer-cols {
+      display: flex;
+      gap: 64px;
+    }
+
+    .footer-col-title {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(250,249,247,0.25);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul a {
+      font-size: 13px;
+      color: rgba(250,249,247,0.45);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-col ul a:hover { color: var(--accent-light); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .footer-copy,
+    .footer-loc {
+      font-size: 11px;
+      color: rgba(250,249,247,0.2);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── REVEAL SCROLL ───────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+    .reveal-d4 { transition-delay: 0.4s; }
+    .reveal-d5 { transition-delay: 0.5s; }
+
+    /* Two images side by side; column widths match the image shapes so both are the same height */
+    .case-page .case-visual.duo { height: auto; min-height: 0; display: grid; grid-template-columns: 814fr 509fr; gap: 12px; align-items: start; }
+    .duo img { width: 100%; height: auto; display: block; border-radius: 22px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <a href="#" class="nav-logo">Cedar</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Work With Us</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div id="heroSlides">
+      <div class="hero-slide active"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow" id="ha1">Global Lifestyle &amp; Influencer Marketing</p>
+      <h1 class="hero-title" id="ha2">Make it a<br /><em>Lifestyle</em></h1>
+      <p class="hero-sub" id="ha3">We help brands become part of the way people live — not just something they buy.</p>
+      <div class="hero-btns" id="ha4">
+        <a href="#contact" class="btn-light">Start a Project</a>
+        <a href="#services" class="btn-ghost-light">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+    <div class="hero-label" id="heroLabel"></div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span class="marquee-item">Influencer Marketing</span><span class="marquee-dot">●</span>
+      <span class="marquee-item">Global Market Entry</span><span class="marquee-dot">●</span>
+      <span class="marquee-item">Content Creation</span><span class="marquee-dot">●</span>
+      <span class="marquee-item">Social Media</span><span class="marquee-dot">●</span>
+      <span class="marquee-item">Paid Advertising</span><span class="marquee-dot">●</span>
+      <span class="marquee-item">Austin · Worldwide</span><span class="marquee-dot">●</span>
+      <span class="marquee-item">Influencer Marketing</span><span class="marquee-dot">●</span>
+      <span class="marquee-item">Global Market Entry</span><span class="marquee-dot">●</span>
+      <span class="marquee-item">Content Creation</span><span class="marquee-dot">●</span>
+      <span class="marquee-item">Social Media</span><span class="marquee-dot">●</span>
+      <span class="marquee-item">Paid Advertising</span><span class="marquee-dot">●</span>
+      <span class="marquee-item">Austin · Worldwide</span><span class="marquee-dot">●</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-top">
+      <div>
+        <p class="section-eyebrow reveal">What We Do</p>
+        <h2 class="section-title reveal reveal-d1">Full-spectrum<br /><em>creative growth</em></h2>
+      </div>
+      <p class="services-intro reveal reveal-d2">
+        We partner with brands at home and abroad to craft creator-led content and campaigns that feel native to the lifestyle — not like advertising.
+      </p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal ">
+        <div class="service-num">01</div>
+        <div class="service-name">Influencer Marketing</div>
+        <p class="service-desc">Creator sourcing, gifting, paid partnerships and ambassador programs — matching your brand with voices your audience already trusts.</p>
+      </div>
+      <div class="service-card reveal reveal-d1">
+        <div class="service-num">02</div>
+        <div class="service-name">Global Market Entry</div>
+        <p class="service-desc">Positioning, localization and channel planning for brands entering new markets — including Chinese brands going global.</p>
+      </div>
+      <div class="service-card reveal reveal-d2">
+        <div class="service-num">03</div>
+        <div class="service-name">Content Creation</div>
+        <p class="service-desc">Photography, video, and copy that captures the atmosphere of your space and the essence of your brand.</p>
+      </div>
+      <div class="service-card reveal ">
+        <div class="service-num">04</div>
+        <div class="service-name">Social Media</div>
+        <p class="service-desc">Community building and content calendars that make your channels feel like an extension of your brand.</p>
+      </div>
+      <div class="service-card reveal reveal-d1">
+        <div class="service-num">05</div>
+        <div class="service-name">Paid Advertising</div>
+        <p class="service-desc">Precision-targeted Meta, Google and TikTok campaigns engineered for return — reaching the right audience in the right market.</p>
+      </div>
+      <div class="service-card reveal reveal-d2">
+        <div class="service-num">06</div>
+        <div class="service-name">Offline Events</div>
+        <p class="service-desc">Pop-ups, launch parties, creator meetups and brand experiences — bringing your brand to life in person, in Austin and in new markets.</p>
+      </div>
+      <div class="service-card-cta reveal reveal-d3">
+        <a href="#contact" class="btn-accent">Get a Free Proposal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / WHO WE SERVE -->
+  <section class="about" id="about">
+    <div>
+      <p class="section-eyebrow reveal">Who We Serve</p>
+      <h2 class="section-title reveal reveal-d1">Whatever your goal,<br /><em>we meet you there</em></h2>
+      <p class="about-body reveal reveal-d2">
+        Whether you're launching from scratch or reinventing what you've already built, at home or in a new market, Cedar meets your brand where it is.
+      </p>
+    </div>
+    <div class="client-grid reveal reveal-d2">
+      <div class="client-card">
+        <div class="client-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#b8936a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14s4.5-8 12-8 12 8 12 8-4.5 8-12 8S2 14 2 14z"/><circle cx="14" cy="14" r="3.5"/></svg>
+        </div>
+        <div class="client-name">Boost Awareness</div>
+        <div class="client-sub">Get your brand seen and remembered</div>
+      </div>
+      <div class="client-card">
+        <div class="client-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#b8936a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l7-7 4 4 11-11"/><path d="M18 7h7v7"/></svg>
+        </div>
+        <div class="client-name">Lift Conversion</div>
+        <div class="client-sub">Improve conversion rate &amp; drive sales</div>
+      </div>
+      <div class="client-card">
+        <div class="client-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#b8936a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24V12"/><path d="M14 14c0-5-3-7-8-7 0 5 3 7 8 7z"/><path d="M14 17c0-4 2.5-6 7-6 0 4-2.5 6-7 6z"/></svg>
+        </div>
+        <div class="client-name">Start from Zero</div>
+        <div class="client-sub">Build a brand from the ground up</div>
+      </div>
+      <div class="client-card">
+        <div class="client-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#b8936a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 12a9 9 0 0 0-16-4"/><path d="M6 3v5h5"/><path d="M5 16a9 9 0 0 0 16 4"/><path d="M22 25v-5h-5"/></svg>
+        </div>
+        <div class="client-name">Refresh Your Brand</div>
+        <div class="client-sub">Update and reposition what you've built</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" id="results">
+    <p class="section-eyebrow reveal" style="text-align:center">The Numbers</p>
+    <h2 class="section-title reveal reveal-d1" style="text-align:center">Results that<br /><em>speak clearly</em></h2>
+    <div class="stats-row">
+      <div class="stat-item reveal">
+        <div class="stat-num">3×</div>
+        <div class="stat-label">Average engagement lift</div>
+      </div>
+      <div class="stat-item reveal reveal-d1">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Brands served</div>
+      </div>
+      <div class="stat-item reveal reveal-d2">
+        <div class="stat-num">$2M+</div>
+        <div class="stat-label">Ad spend managed</div>
+      </div>
+      <div class="stat-item reveal reveal-d3">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Client retention rate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="work" id="work">
+    <div class="work-head">
+      <div>
+        <p class="section-eyebrow reveal">Selected Work</p>
+        <h2 class="section-title reveal reveal-d1">Brands we've helped<br /><em>grow</em></h2>
+      </div>
+      <p class="work-intro reveal reveal-d2">Pet care, electric mobility, nonprofit — different industries, one approach: creators and stories people genuinely care about.</p>
+    </div>
+  </section>
+
+  <section class="case-page case-wide" id="case-nexsolace">
+    <div class="case-text">
+      <div>
+        <div class="case-count reveal">01 <span>/ 03</span></div>
+        <span class="case-cat reveal">Pet Care</span>
+        <h3 class="case-name reveal reveal-d1">Nexsolace</h3>
+      </div>
+      <div>
+        <p class="case-desc reveal reveal-d2">NEXSOLACE is a pet wellness brand dedicated to making everyday pet health monitoring more accessible. To build brand awareness and connect with the U.S. pet community, we brought the brand to life through an in-person event in Los Angeles and a targeted influencer marketing campaign.</p>
+        <div class="case-tags reveal reveal-d3"><span class="case-tag">Influencer Marketing</span><span class="case-tag">Offline Event</span><span class="case-tag">Social</span></div>
+      </div>
+    </div>
+    <div class="gallery reveal" id="nexGallery">
+      <div class="gallery-bar">
+        <div class="gallery-count" aria-live="polite">01 / 03</div>
+        <div class="gallery-btns">
+          <button type="button" class="gallery-btn" data-dir="-1" aria-label="Previous image"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 9H3M8 4L3 9l5 5"/></svg></button>
+          <button type="button" class="gallery-btn" data-dir="1" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
+        </div>
+      </div>
+      <div class="gallery-track">
+        <img src="images/nexsolace-1.jpg" alt="Nexsolace Pawsport pet adventure passport held at an event" />
+        <img src="images/nexsolace-2.jpg" alt="Pet parents and a dog at the Nexsolace event booth" />
+        <img src="images/nexsolace-3.jpg" alt="Nexsolace Echo E1 device on its box" />
+      </div>
+    </div>
+  </section>
+  <section class="case-page flip" id="case-heybike">
+    <div class="case-text">
+      <div class="case-count reveal">02 <span>/ 03</span></div>
+      <span class="case-cat reveal">Electric Mobility</span>
+      <h3 class="case-name reveal reveal-d1">Heybike</h3>
+      <p class="case-desc reveal reveal-d2">A fast-growing e-bike brand built on making electric riding accessible and joyful. We turned that spirit into creator-led content and performance campaigns that put the bikes in the hands of everyday riders.</p>
+      <div class="case-tags reveal reveal-d3"><span class="case-tag">Influencer Marketing</span><span class="case-tag">Paid Ads</span><span class="case-tag">Content</span></div>
+    </div>
+    <div class="case-visual mosaic reveal">
+      <img src="images/heybike-1.jpg" alt="Heybike Instagram account shown on a phone" />
+      <img src="images/heybike-2.jpg" alt="Heybike partner event pins" />
+      <img src="images/heybike-3.jpg" alt="Heybike e-bikes at a brand event" />
+    </div>
+  </section>
+  <section class="case-page" id="case-twr">
+    <div class="case-text">
+      <div class="case-count reveal">03 <span>/ 03</span></div>
+      <span class="case-cat reveal">Nonprofit</span>
+      <h3 class="case-name reveal reveal-d1">Together Women Rise</h3>
+      <p class="case-desc reveal reveal-d2">A community of women and allies advancing gender equality through collective giving. We helped tell its story and grow its supporter community through storytelling-led content and social.</p>
+      <div class="case-tags reveal reveal-d3"><span class="case-tag">Storytelling</span><span class="case-tag">Social</span><span class="case-tag">Community</span></div>
+    </div>
+    <div class="case-visual duo reveal">
+      <img src="images/twr-1.jpg" alt="Together Women Rise virtual Volunteer Fair poster" />
+      <img src="images/twr-2.jpg" alt="Together Women Rise Instagram profile" />
+    </div>
+  </section>
+
+  <section class="work-cta">
+    <div class="work-banner reveal">
+      <div>
+        <div class="work-banner-title">Have a brand that deserves this?</div>
+        <div class="work-banner-sub">Tell us where you are — we'll map the next step.</div>
+      </div>
+      <a href="#contact" class="btn-pill">Start a Project</a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <p class="section-eyebrow reveal">Let's Begin</p>
+    <h2 class="section-title reveal reveal-d1">Ready to<br /><em>make it a lifestyle?</em></h2>
+    <p class="cta-body reveal reveal-d2">Whether you're launching something new or elevating what you've already built — we'd love to hear about it.</p>
+    <div class="cta-btns reveal reveal-d3">
+      <a href="mailto:contact@cedarcreativelab.com" class="btn-accent">Email Us</a>
+      <a href="tel:+15715280711" class="btn-ghost-dark">Call Us</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Cedar</div>
+        <div class="footer-tagline">Make it a Lifestyle</div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <div class="footer-col-title">Services</div>
+          <ul>
+            <li><a href="#services">Influencer Marketing</a></li>
+            <li><a href="#services">Global Market Entry</a></li>
+            <li><a href="#services">Content Creation</a></li>
+            <li><a href="#services">Social Media</a></li>
+            <li><a href="#services">Paid Ads</a></li>
+            <li><a href="#services">Offline Events</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Company</div>
+          <ul>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Cedar. All rights reserved.</span>
+      <span class="footer-loc">Austin · Worldwide</span>
+    </div>
+  </footer>
+
+  <script>
+    // ─── HERO ANIMATIONS ──────────────────────────────
+    const slideLabels = ['Wellness Studios', 'Specialty Cafés', 'Restaurants', 'Boutiques'];
+    const heroIds = ['ha1','ha2','ha3','ha4'];
+
+    function makeHeroVisible(animate) {
+      heroIds.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (animate) {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(16px)';
+          el.style.transition = 'none';
+          const delay = i * 180;
+          setTimeout(() => {
+            el.style.transition = 'opacity 0.85s ease-out, transform 0.85s ease-out';
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+          }, delay + 50);
+        } else {
+          // No animation — just show immediately
+          el.style.transition = 'none';
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }
+      });
+    }
+
+    // If visible, animate in; otherwise show immediately
+    if (document.visibilityState === 'visible') {
+      makeHeroVisible(true);
+    } else {
+      makeHeroVisible(false);
+      // Also animate when user switches to tab
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') makeHeroVisible(true);
+      }, { once: true });
+    }
+
+    // ─── HERO SLIDESHOW ────────────────────────────────
+    const slides = document.querySelectorAll('.hero-slide');
+    const dotsContainer = document.getElementById('heroDots');
+    const heroLabel = document.getElementById('heroLabel');
+    let cur = 0;
+    let timer;
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'hero-dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(d);
+    });
+
+    function goTo(idx) {
+      slides[cur].classList.remove('active');
+      document.querySelectorAll('.hero-dot')[cur].classList.remove('active');
+      cur = idx;
+      slides[cur].classList.add('active');
+      document.querySelectorAll('.hero-dot')[cur].classList.add('active');
+      heroLabel.classList.remove('visible');
+      setTimeout(() => {
+        heroLabel.textContent = slideLabels[cur];
+        heroLabel.classList.add('visible');
+      }, 400);
+      clearInterval(timer);
+      timer = setInterval(() => goTo((cur + 1) % slides.length), 6000);
+    }
+
+    // Init label
+    setTimeout(() => {
+      heroLabel.textContent = slideLabels[0];
+      heroLabel.classList.add('visible');
+    }, 1600);
+
+    timer = setInterval(() => goTo((cur + 1) % slides.length), 6000);
+
+    // ─── NAV SCROLL ────────────────────────────────────
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ─── CASE GALLERY (loops: the images are repeated once off-screen) ───
+    (() => {
+      const gallery = document.getElementById('nexGallery');
+      const track = gallery.querySelector('.gallery-track');
+      const count = gallery.querySelector('.gallery-count');
+      const originals = [...track.children];
+      const total = originals.length;
+      const pad = n => String(n).padStart(2, '0');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      originals.forEach(img => {
+        const copy = img.cloneNode();
+        copy.alt = '';
+        copy.setAttribute('aria-hidden', 'true');
+        track.appendChild(copy);
+      });
+      const step = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
+      const jump = i => track.scrollTo({ left: i * step(), behavior: 'instant' });
+      let index = 0;
+      let settle;
+
+      gallery.querySelectorAll('.gallery-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dir = Number(btn.dataset.dir);
+          if (index + dir < 0) { index += total; jump(index); }
+          if (index + dir > total) { index -= total; jump(index); }
+          index += dir;
+          track.scrollTo({ left: index * step(), behavior: reduced.matches ? 'instant' : 'smooth' });
+          count.textContent = pad(index % total + 1) + ' / ' + pad(total);
+        });
+      });
+
+      // Once scrolling (or a swipe) stops, sync the counter and wrap around
+      track.addEventListener('scroll', () => {
+        clearTimeout(settle);
+        settle = setTimeout(() => {
+          index = Math.round(track.scrollLeft / step());
+          if (index >= total) { index -= total; jump(index); }
+          count.textContent = pad(index + 1) + ' / ' + pad(total);
+        }, 140);
+      }, { passive: true });
+      window.addEventListener('resize', () => jump(index));
+    })();
+
+    // ─── SCROLL REVEAL ────────────────────────────────
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => revealObs.observe(el));
+  </script>
+
+</body>
+</html>
